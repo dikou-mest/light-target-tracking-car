@@ -1,0 +1,62 @@
+# ============================================================
+#  光电靶标追踪小车 (STM32F103 · CubeMX/HAL)  —— 仓库根目录
+#  开发环境：STM32CubeMX + Keil MDK (uVision5) / VSCode + EIDE
+#
+#  加本文件前：约 71 MB（Drivers/CMSIS 占 59.9 MB，其中多为本工程未引用的组件）
+#  加本文件后：约 19.6 MB（自研代码 + HAL + CMSIS Device + 工程文件）
+# ============================================================
+
+# ---------- Keil MDK 构建产物 ----------
+MDK-ARM/car/
+MDK-ARM/build/
+*.o
+*.d
+*.crf
+*.dep
+*.lnp
+*.axf
+*.hex
+*.map
+*.sct
+*.sct.Bak
+*.htm
+*.build_log.htm
+*.iex
+*.lst
+
+# ---------- Keil 用户界面状态（每人不同，不要提交） ----------
+*.uvguix.*
+*.uvgui.*
+
+# ---------- IDE / 工具链缓存 ----------
+MDK-ARM/.eide/
+MDK-ARM/.cmsis/
+MDK-ARM/.vscode/
+.vscode/launch.json
+.settings/
+
+# ---------- CMSIS 中本工程未引用的组件 ----------
+# 工程 include 路径仅含 Drivers/CMSIS/Include 与 Drivers/CMSIS/Device/ST/STM32F1xx/Include
+# （见 car.uvprojx），以下目录与本工程无关，且体积大（合计约 46 MB）
+Drivers/CMSIS/DSP/
+Drivers/CMSIS/Lib/
+
+# ---------- 备份与临时文件 ----------
+*.bak
+*.i
+*.tmp
+
+# ---------- 系统文件 ----------
+Thumbs.db
+desktop.ini
+*.lnk
+.DS_Store
+
+# ============================================================
+#  以下内容必须保留：
+#    car.ioc / .mxproject   STM32CubeMX 工程配置（可据此重新生成 Core 与 Drivers）
+#    Core/Src/main.c        含完整主循环与模式调度，是本工程实际入口
+#    code/fun.c             控制主体（循迹、视觉、陀螺转向、蓝牙、里程）
+#    MDK-ARM/car.uvprojx    Keil 工程文件
+#    Drivers/               STM32F1xx HAL + CMSIS Device（保证拉下来即可编译）
+# ============================================================
